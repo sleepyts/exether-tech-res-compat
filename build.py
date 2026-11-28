@@ -1,5 +1,5 @@
 from pathlib import Path
-import re,json,hashlib,random,collections
+import re,hashlib,random,collections
 import argparse
 import shutil
 from tempfile import TemporaryDirectory
@@ -8,7 +8,6 @@ from steam_paths import steam_libraries
 parser = argparse.ArgumentParser(description="Build the Exether + Tech & Res compatibility mod from local Steam subscriptions.")
 parser.add_argument("--steamapps", type=Path, help="Steam library's steamapps directory (auto-detected by default)")
 parser.add_argument("--workshop", type=Path, help="Override the workshop/content/529340 directory")
-parser.add_argument("--ui-fonts", action="store_true", help="Build the optional Chinese UI font configuration using UNIPOLAR and the RoE Chinese translation")
 parser.add_argument("--vanilla-hiring", action="store_true", help="Keep the base game's rules for the number of employee groups per profession")
 parser.add_argument("--output", type=Path, default=Path("dist/Exether_TechRes_115"), help="New directory for the finished mod")
 args = parser.parse_args()
@@ -132,33 +131,6 @@ for b in blocks(read(tr/'common/buildings/ztr_vanilla_modified_buildings.txt')):
                 injections[target].update(g for g in extra if g in pmgs and any(k in g for k in ('magic','artifi','potion','thaum','golem')))
 put('common/buildings/zzzz_exether_industry.txt',''.join('INJECT:'+k+' = {\n    production_method_groups = {\n'+''.join('        '+g+'\n' for g in sorted(gs))+'    }\n}\n' for k,gs in sorted(injections.items()) if gs))
 print('Land states',len(states),'resources',dict(counts),'industry links',sum(map(len,injections.values())))
-# Reuse the installed UI type families with their actual assets. Preserve Exether map labels.
-if args.ui_fonts:
-    font_root = w / "3725477773"
-    families = json.loads(Path(__file__).with_name("ui-fonts.json").read_text(encoding="utf-8"))
-    def apply_ui_fonts(match):
-        block = match[0]
-        name = re.search(r'name\s*=\s*"([^"]+)"', block)[1]
-        if name not in families:
-            return block
-        files = "".join(f'            "{path}"\n' for path in families.pop(name))
-        pattern = r'(languages\s*=\s*\{\s*"l_simp_chinese"\s*\}\s*files\s*=\s*\{)[^}]+\}'
-        result, count = re.subn(pattern, lambda m: m[1] + "\n" + files + "        }", block)
-        if count == 0 and name.startswith("glu_"):
-            return block[:-1] + '    group = {\n        languages = { "l_simp_chinese" }\n        files = {\n' + files + '        }\n    }\n}'
-        if count != 1:
-            raise ValueError(f"Unexpected Chinese font group in {name}")
-        return result
-    font = re.sub(r'(?ms)^fontfiles\s*=\s*\{.*?^\}', apply_ui_fonts, read(font_root / "fonts/fonts.font"))
-    if families:
-        raise ValueError(f"Missing font families: {list(families)}")
-    put("fonts/fonts.font", font)
-    for path in set(re.findall(r'"(fonts/smd_fonts/[^"]+)"',font)):
-        (out/path).parent.mkdir(exist_ok=True,parents=True)
-        shutil.copyfile(font_root/path,out/path)
-    exfont=read(w/'3284862608/fonts/1fonts.font')
-    put('fonts/1fonts.font',re.sub(r'(?ms)^font = \{\s*name = "Fancy".*?^\}', '',exfont))
-
 translations=w/'2880069248/localization/replace/simp_chinese/Tech & Res'
 for f in translations.glob('*.yml'):
     dest=out/'localization/simp_chinese/replace'/f.name

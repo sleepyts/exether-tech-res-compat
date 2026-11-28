@@ -28,7 +28,7 @@ Download and extract the release source ZIP, install Python 3.9+ and the require
 | [Tech & Res](https://steamcommunity.com/sharedfiles/filedetails/?id=3472248460) | 构建和游玩 |
 | [原实验性联动补丁](https://steamcommunity.com/sharedfiles/filedetails/?id=3594039791) | 构建时读取建筑与生产方式，游玩时保持禁用 |
 | [牛奶汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=2880069248) | 可选。已下载时会提取 Tech & Res 简中条目 |
-| [UNIPOLAR](https://steamcommunity.com/sharedfiles/filedetails/?id=3725477773) 和 [昔穹国度汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=3284862608) | 可选。启用字体构建时需下载两者，游玩时可保持 UNIPOLAR 禁用 |
+| [昔穹国度汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=3284862608) | 可选的 Exether 简体中文翻译 |
 
 从上方「版本下载」下载 **Source code (zip)** 并解压。Windows 玩家安装 Python 3.9+ 后，双击 `Build-Windows.cmd` 即可按默认设置生成补丁。脚本会从 Steam 的库列表查找游戏和订阅目录。
 
@@ -42,7 +42,6 @@ macOS 和 Linux 使用 `python3 build.py`。可选参数可以组合：
 
 | 参数 | 用途 |
 | --- | --- |
-| `--ui-fonts` | 加入中英混排字体。需要表中两项字体相关订阅 |
 | `--vanilla-hiring` | 保留原版招聘人群数量规则 |
 | `--steamapps "D:/SteamLibrary/steamapps"` | 手动指定游戏库 |
 | `--workshop "E:/SteamLibrary/steamapps/workshop/content/529340"` | 手动指定订阅内容目录 |
@@ -60,6 +59,6 @@ macOS 和 Linux 使用 `python3 build.py`。可选参数可以组合：
 
 ## 维护与许可
 
-在 `mod/` 里直接编辑补丁自己的决议、定义和本地化。修改上游文件的合并逻辑在 `build.py`，中文界面的字体顺序在 `ui-fonts.json`。提交问题时请附游戏版本、订阅和加载顺序，以及构建错误或游戏内复现步骤。
+在 `mod/` 里直接编辑补丁自己的决议、定义和本地化。修改上游文件的合并逻辑在 `build.py`。提交问题时请附游戏版本、订阅和加载顺序，以及构建错误或游戏内复现步骤。
 
-本项目的原创代码、配置和文档采用 [MIT 许可证](LICENSE)。游戏、上游 Mod、翻译和字体由各自作者提供，适用各自的许可条款。版本包分发构建工具和原创文件，使用时从本机安装内容生成完整补丁。
+本项目的原创代码、配置和文档采用 [MIT 许可证](LICENSE)。游戏、上游 Mod 和翻译由各自作者提供，适用各自的许可条款。版本包分发构建工具和原创文件，使用时从本机安装内容生成完整补丁。

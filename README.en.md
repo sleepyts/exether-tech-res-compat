@@ -16,11 +16,11 @@ Unofficial compatibility patch for Victoria 3 **1.15.x**, built against **1.15.2
 | [Community Mod Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=3385002128), [Realms of Exether](https://steamcommunity.com/sharedfiles/filedetails/?id=3279217222), [Tech & Res](https://steamcommunity.com/sharedfiles/filedetails/?id=3472248460) | Required for building and playing |
 | [Experimental compatch](https://steamcommunity.com/sharedfiles/filedetails/?id=3594039791) | Build input for buildings and production methods |
 | [Chinese localization](https://steamcommunity.com/sharedfiles/filedetails/?id=2880069248) | Optional. The builder includes the Tech & Res translations if installed |
-| [UNIPOLAR](https://steamcommunity.com/sharedfiles/filedetails/?id=3725477773) and [Exether Chinese translation](https://steamcommunity.com/sharedfiles/filedetails/?id=3284862608) | Both required for the optional mixed Latin/Chinese UI font preset. UNIPOLAR can stay disabled |
+| [Exether Chinese translation](https://steamcommunity.com/sharedfiles/filedetails/?id=3284862608) | Optional Simplified Chinese translation for Exether |
 
 ## Build options
 
-The builder detects Steam libraries from the client. Use `--steamapps PATH` for a custom game library or `--workshop PATH` for the directory ending in `workshop/content/529340`. Add `--ui-fonts` for the font preset or `--vanilla-hiring` to keep the base game's workforce group rules. Use `--output PATH` for a fresh output directory when rebuilding.
+The builder detects Steam libraries from the client. Use `--steamapps PATH` for a custom game library or `--workshop PATH` for the directory ending in `workshop/content/529340`. Add `--vanilla-hiring` to keep the base game's workforce group rules. Use `--output PATH` for a fresh output directory when rebuilding.
 
 ## Contributors
 
@@ -30,4 +30,4 @@ The builder detects Steam libraries from the client. Use `--steamapps PATH` for 
 
 Edit the original decisions, defines, and localization in `mod/`. Edit `build.py` for changes to upstream integration. When reporting an issue, include the game version, load order, and either the build error or steps to reproduce the in-game behavior.
 
-Original code, configuration, and documentation are available under the [MIT License](LICENSE). Third-party game files, mods, translations, and fonts retain their respective terms. The builder reads those files from local installations.
+Original code, configuration, and documentation are available under the [MIT License](LICENSE). Third-party game files, mods, and translations retain their respective terms. The builder reads those files from local installations.
