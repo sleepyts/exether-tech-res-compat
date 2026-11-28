@@ -1,0 +1,121 @@
+{
+  "Game-OpenSans-Regular": [
+    "fonts/Open_Sans/OpenSans-Regular.ttf",
+    "fonts/NotoSans/NotoSansSC-Regular.otf",
+    "fonts/NotoSans/NotoSansJP-Regular.otf",
+    "fonts/NotoSans/NotoSansKR-Regular.otf",
+    "fonts/NotoSans/NotoSans-Regular.ttf"
+  ],
+  "Game-OpenSans-Italic": [
+    "fonts/Open_Sans/OpenSans-Italic.ttf",
+    "fonts/NotoSans/NotoSansSC-Regular.otf",
+    "fonts/NotoSans/NotoSansJP-Light.otf",
+    "fonts/NotoSans/NotoSansKR-Light.otf",
+    "fonts/NotoSans/NotoSans-Italic.ttf"
+  ],
+  "Game-OpenSans-Bold": [
+    "fonts/Open_Sans/OpenSans-Bold.ttf",
+    "fonts/NotoSans/NotoSansSC-Medium.otf",
+    "fonts/NotoSans/NotoSansJP-Bold.otf",
+    "fonts/NotoSans/NotoSansKR-Bold.otf",
+    "fonts/NotoSans/NotoSans-Bold.ttf"
+  ],
+  "Game-OpenSans-BoldItalic": [
+    "fonts/Open_Sans/OpenSans-BoldItalic.ttf",
+    "fonts/NotoSans/NotoSansSC-Medium.otf",
+    "fonts/NotoSans/NotoSansJP-Medium.otf",
+    "fonts/NotoSans/NotoSansKR-Medium.otf",
+    "fonts/NotoSans/NotoSans-BoldItalic.ttf"
+  ],
+  "Game-OpenSans-ExtraBold": [
+    "fonts/Open_Sans/OpenSans-ExtraBold.ttf",
+    "fonts/NotoSans/NotoSansSC-Bold.otf",
+    "fonts/NotoSans/NotoSansJP-Black.otf",
+    "fonts/NotoSans/NotoSansKR-Black.otf",
+    "fonts/NotoSans/NotoSans-Bold.ttf"
+  ],
+  "Game-OpenSans-ExtraBoldItalic": [
+    "fonts/Open_Sans/OpenSans-ExtraBoldItalic.ttf",
+    "fonts/NotoSans/NotoSansSC-Bold.otf",
+    "fonts/NotoSans/NotoSansJP-Black.otf",
+    "fonts/NotoSans/NotoSansKR-Black.otf",
+    "fonts/NotoSans/NotoSans-BoldItalic.ttf"
+  ],
+  "PlayfairDisplay-Regular": [
+    "fonts/PlayfairDisplay/PlayfairDisplay-Regular.ttf",
+    "fonts/NotoSerif/NotoSerifSC-Medium.otf",
+    "fonts/ZenOldMincho/ZenOldMincho-Regular.ttf",
+    "fonts/SB-Aggro/SB-Aggro-M.ttf",
+    "fonts/NotoSans/NotoSans-Regular.ttf"
+  ],
+  "PlayfairDisplay-Bold": [
+    "fonts/PlayfairDisplay/PlayfairDisplay-Bold.ttf",
+    "fonts/NotoSerif/NotoSerifSC-SemiBold.otf",
+    "fonts/ZenOldMincho/ZenOldMincho-Bold.ttf",
+    "fonts/SB-Aggro/SB-Aggro-B.ttf",
+    "fonts/NotoSans/NotoSans-Bold.ttf"
+  ],
+  "PlayfairDisplay-Italic": [
+    "fonts/PlayfairDisplay/PlayfairDisplay-Italic.ttf",
+    "fonts/NotoSerif/NotoSerifSC-Regular.otf",
+    "fonts/ZenOldMincho/ZenOldMincho-Black.ttf",
+    "fonts/SB-Aggro/SB-Aggro-B.ttf",
+    "fonts/NotoSans/NotoSans-Italic.ttf"
+  ],
+  "EBGaramond-Regular": [
+    "fonts/EBGaramond/EBGaramond-Medium.ttf",
+    "fonts/NotoSerif/NotoSerifSC-Regular.otf",
+    "fonts/NotoSerif/NotoSerifJP-Regular.otf",
+    "fonts/MaruBuri/MaruBuri-SemiBold.ttf",
+    "fonts/NotoSerif/NotoSerif-Regular.ttf"
+  ],
+  "EBGaramond-Bold": [
+    "fonts/EBGaramond/EBGaramond-Bold.ttf",
+    "fonts/NotoSerif/NotoSerifSC-SemiBold.otf",
+    "fonts/NotoSerif/NotoSerifJP-Bold.otf",
+    "fonts/MaruBuri/MaruBuri-Bold.ttf",
+    "fonts/NotoSerif/NotoSerif-Bold.ttf"
+  ],
+  "EBGaramond-Italic": [
+    "fonts/EBGaramond/EBGaramond-Italic.ttf",
+    "fonts/NotoSerif/NotoSerifSC-Regular.otf",
+    "fonts/NotoSerif/NotoSerifJP-Light.otf",
+    "fonts/NotoSerif/NotoSerifKR-Medium.otf",
+    "fonts/NotoSerif/NotoSerif-Italic.ttf"
+  ],
+  "ParadoxVictorian": [
+    "fonts/ParadoxVictorian/ParadoxVictorian-Condensed.otf",
+    "fonts/NotoSerif/NotoSerifSC-Medium.otf",
+    "fonts/SawarabiMincho/SawarabiMincho-Regular.ttf",
+    "fonts/GunglipbakmulgwanClassicM/GunglipbakmulgwanClassicM.ttf",
+    "fonts/NotoSans/NotoSans-Bold.ttf"
+  ],
+  "glu_regular": [
+    "fonts/EBGaramond/EBGaramond-Medium.ttf",
+    "fonts/NotoSerif/NotoSerifSC-Regular.otf",
+    "fonts/NotoSerif/NotoSerifJP-Regular.otf",
+    "fonts/MaruBuri/MaruBuri-SemiBold.ttf",
+    "fonts/NotoSerif/NotoSerif-Regular.ttf"
+  ],
+  "glu_italic": [
+    "fonts/EBGaramond/EBGaramond-Italic.ttf",
+    "fonts/NotoSerif/NotoSerifSC-Regular.otf",
+    "fonts/NotoSerif/NotoSerifJP-Light.otf",
+    "fonts/NotoSerif/NotoSerifKR-Medium.otf",
+    "fonts/NotoSerif/NotoSerif-Italic.ttf"
+  ],
+  "glu_bold": [
+    "fonts/EBGaramond/EBGaramond-Bold.ttf",
+    "fonts/NotoSerif/NotoSerifSC-SemiBold.otf",
+    "fonts/NotoSerif/NotoSerifJP-Bold.otf",
+    "fonts/MaruBuri/MaruBuri-Bold.ttf",
+    "fonts/NotoSerif/NotoSerif-Bold.ttf"
+  ],
+  "glu_bold_italic": [
+    "fonts/EBGaramond/EBGaramond-BoldItalic.ttf",
+    "fonts/NotoSerif/NotoSerifSC-SemiBold.otf",
+    "fonts/NotoSerif/NotoSerifJP-Bold.otf",
+    "fonts/MaruBuri/MaruBuri-Bold.ttf",
+    "fonts/NotoSerif/NotoSerif-BoldItalic.ttf"
+  ]
+}
