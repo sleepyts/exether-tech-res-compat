@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.3
+
+- Industry now buys godsblood wherever its production methods called for crude oil. Advanced drilling at godsblood deposits also yields godsblood. Refinery fuel outputs and the heavy-fuel substitution retain their original quantities.
+- 炼油、燃油发电、制药等生产方式改用神血，神血矿藏的高级钻井也统一产出神血。成品燃油产量和重燃油替代配方沿用原有数值。
+
+- Added nine generic companies for the Exether map. Their charters pair Exether industries with Tech & Res power generation, advanced manufacturing, pharmaceuticals, publishing and resource extraction. Each industry requirement can be met with one level 5 core building in an incorporated state.
+- 新增九家昔穹地图通用公司，涵盖电力、云银冶金、核心电子、魔药制药、航空、出版、深井钻探、战略矿业和魂塑机械。已整合地区的任一主营建筑达到 5 级，即满足该公司的产业条件。
+
 ## 1.1.2
 
 - AI countries give their first media park, electronics industry, oil refinery and thaumacore foundry a higher construction score when their market has unmet demand. The bonus ends once construction starts. Existing campaigns pick up the rules after restarting the game.

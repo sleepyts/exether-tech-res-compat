@@ -1,0 +1,360 @@
+company_exether_tr_spirit_power = {
+    icon = "gfx/interface/icons/company_icons/basic_electrics.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_power_plant
+        building_hydroelectric_power_plant
+    }
+    extension_building_types = {
+        building_haunted_grounds
+        building_power_grid_station
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_power_plant
+                    is_building_type = building_hydroelectric_power_plant
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_group_bg_power_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_cloudsilver_metals = {
+    icon = "gfx/interface/icons/company_icons/basic_metalworks.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_cloudsilver_mine
+        building_alloys_plant
+    }
+    extension_building_types = {
+        building_cloud_collector
+        building_steel_mill
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_cloudsilver_mine
+                    is_building_type = building_alloys_plant
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_cloudsilver_mine_throughput_add = 0.05
+        building_alloys_plant_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_thaumic_circuits = {
+    icon = "gfx/interface/icons/company_icons/basic_motors.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+    category = academic_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_thaumacore_foundry
+        building_electronics_industry
+    }
+    extension_building_types = {
+        building_processors_foundry
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_thaumacore_foundry
+                    is_building_type = building_electronics_industry
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_thaumacore_foundry_throughput_add = 0.05
+        building_electronics_industry_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_alchemical_medicine = {
+    icon = "gfx/interface/icons/company_icons/basic_chemicals.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+    category = academic_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_potion_distillery
+        building_pharmaceuticals_industry
+    }
+    extension_building_types = {
+        building_hydroponic
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_potion_distillery
+                    is_building_type = building_pharmaceuticals_industry
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_potion_distillery_throughput_add = 0.05
+        building_pharmaceuticals_industry_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_skyworks = {
+    icon = "gfx/interface/icons/company_icons/basic_shipyards.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_harbor_shipbuilding.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_airshipyards
+        building_aircraft_industry
+    }
+    extension_building_types = {
+        building_motor_industry
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_airshipyards
+                    is_building_type = building_aircraft_industry
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_group_bg_airshipyards_throughput_add = 0.05
+        building_aircraft_industry_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_scroll_press = {
+    icon = "gfx/interface/icons/company_icons/basic_paper.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_paper_mill
+        building_manzoni_publishing_industry
+    }
+    extension_building_types = {
+        building_interactive_media_industry
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_paper_mill
+                    is_building_type = building_manzoni_publishing_industry
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_paper_mill_throughput_add = 0.05
+        building_manzoni_publishing_industry_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_deep_drilling = {
+    icon = "gfx/interface/icons/company_icons/basic_oil.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_oil_drills.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_oil_rig
+        building_natural_gas_rig
+    }
+    extension_building_types = {
+        building_mendelejew_hydrogenation_plants
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_oil_rig
+                    is_building_type = building_natural_gas_rig
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_oil_rig_throughput_add = 0.05
+        building_natural_gas_rig_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_strategic_minerals = {
+    icon = "gfx/interface/icons/company_icons/basic_mineral_mining.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_wishstone_mine
+        building_advancedores_mine
+    }
+    extension_building_types = {
+        building_rare_earths_mine
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_wishstone_mine
+                    is_building_type = building_advancedores_mine
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_wishstone_mine_throughput_add = 0.05
+        building_advancedores_mine_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}
+
+company_exether_tr_soulwrought_automation = {
+    icon = "gfx/interface/icons/company_icons/basic_metalworks.dds"
+    background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_heavy.dds"
+    category = capitalist_owned
+    flavored_company = no
+    uses_dynamic_naming = yes
+    dynamic_company_type_names = {
+        "dynamic_company_type_company"
+        "dynamic_company_type_consortium"
+    }
+
+    building_types = {
+        building_soulwrought_assembly_plant
+        building_robotics_industry
+    }
+    extension_building_types = {
+        building_motor_industry
+    }
+
+    possible = {
+        any_scope_state = {
+            is_incorporated = yes
+            any_scope_building = {
+                OR = {
+                    is_building_type = building_soulwrought_assembly_plant
+                    is_building_type = building_robotics_industry
+                }
+                level >= 5
+            }
+        }
+    }
+
+    prosperity_modifier = {
+        building_motor_industry_throughput_add = 0.05
+        building_robotics_industry_throughput_add = 0.05
+    }
+
+    ai_will_do = { always = yes }
+}

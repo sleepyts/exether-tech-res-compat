@@ -1,0 +1,191 @@
+# Match the crude units in Tech & Res, including the signed heavy-fuel substitution.
+# These additive corrections keep upstream employment, emissions and refined goods.
+
+INJECT:pm_advanced_alloying_techniques = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -10
+            goods_input_godsblood_add = 10
+        }
+    }
+}
+
+INJECT:pm_airport_oil = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -7
+            goods_input_godsblood_add = 7
+        }
+    }
+}
+
+INJECT:pm_antibiotics_pharmaceuticals = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -20
+            goods_input_godsblood_add = 20
+        }
+    }
+}
+
+INJECT:pm_automation_HFO_fuel = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = 25
+            goods_input_godsblood_add = -25
+        }
+    }
+}
+
+INJECT:pm_catalytic_cracking = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -90
+            goods_input_godsblood_add = 90
+        }
+    }
+}
+
+INJECT:pm_co2_enhanced_oil_recovery = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_output_oil_add = -50
+            goods_output_godsblood_add = 50
+        }
+    }
+}
+
+INJECT:pm_combustion_derricks = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_output_oil_add = -100
+            goods_output_godsblood_add = 100
+        }
+    }
+}
+
+INJECT:pm_fractional_distillation = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -65
+            goods_input_godsblood_add = 65
+        }
+    }
+}
+
+INJECT:pm_hydrotreated_biofuels = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -40
+            goods_input_godsblood_add = 40
+        }
+    }
+}
+
+INJECT:pm_nitrogen_fixation = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -20
+            goods_input_godsblood_add = 20
+        }
+    }
+}
+
+INJECT:pm_ogm = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -5
+            goods_input_godsblood_add = 5
+        }
+    }
+}
+
+INJECT:pm_ogm_building_rice_farm = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -5
+            goods_input_godsblood_add = 5
+        }
+    }
+}
+
+INJECT:pm_oil-fired_plant = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -25
+            goods_input_godsblood_add = 25
+        }
+    }
+}
+
+INJECT:pm_oil-fired_plant_2 = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -25
+            goods_input_godsblood_add = 25
+        }
+    }
+}
+
+INJECT:pm_oil-fired_plant_3 = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -25
+            goods_input_godsblood_add = 25
+        }
+    }
+}
+
+INJECT:pm_oil_horizontal_perforation = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_output_oil_add = -210
+            goods_output_godsblood_add = 210
+        }
+    }
+}
+
+INJECT:pm_oil_hydraulic_fracturing = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_output_oil_add = -380
+            goods_output_godsblood_add = 380
+        }
+    }
+}
+
+INJECT:pm_synthetic_pesticides = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -3
+            goods_input_godsblood_add = 3
+        }
+    }
+}
+
+INJECT:pm_synthetic_pesticides_building_rice_farm = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -5
+            goods_input_godsblood_add = 5
+        }
+    }
+}
+
+INJECT:pm_thermal_cracking = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -90
+            goods_input_godsblood_add = 90
+        }
+    }
+}
+
+INJECT:pm_vacuum_distillation = {
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_oil_add = -90
+            goods_input_godsblood_add = 90
+        }
+    }
+}
