@@ -1,8 +1,14 @@
 # Realms of Exether × Tech & Res
 
-[English](README.en.md) · [版本下载](https://github.com/sleepyts/exether-tech-res-compat/releases/latest) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/sleepyts/exether-tech-res-compat/issues)
+[简体中文](#玩法改动) · [English guide](README.en.md) · [下载 / Releases](https://github.com/sleepyts/exether-tech-res-compat/releases/latest) · [更新记录 / Changelog](CHANGELOG.md) · [反馈 / Issues](https://github.com/sleepyts/exether-tech-res-compat/issues)
 
 《维多利亚 3》1.15.x 的非官方联动补丁。把 Tech & Res 的资源和工业接入 Exether 的奇幻地图，保留魔法产业和当地历法。已在游戏 1.15.2 的本地文件上验证构建。
+
+An unofficial Victoria 3 **1.15.x** patch that brings Tech & Res deposits and industry to Exether while preserving its magical industries and calendar. The build has been verified with game files from **1.15.2**.
+
+**安装 / Installation**  
+下载版本页的源码 ZIP，解压并安装下方列出的 Steam 订阅和 Python 3.9+。Windows 双击 `Build-Windows.cmd`，再将生成的 `dist/Exether_TechRes_115` 复制到游戏的用户模组目录。  
+Download and extract the release source ZIP, install Python 3.9+ and the required Steam subscriptions, then run `Build-Windows.cmd` on Windows or `python3 build.py` on macOS/Linux. Copy the generated `dist/Exether_TechRes_115` folder into your Victoria 3 user mod directory. See the [English guide](README.en.md) for dependencies and load order.
 
 ## 玩法改动
 
