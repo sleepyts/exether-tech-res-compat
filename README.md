@@ -52,6 +52,12 @@ macOS 和 Linux 使用 `python3 build.py`。可选参数可以组合：
 
 将生成的 `dist/Exether_TechRes_115` 整个文件夹放到文档目录的 `Paradox Interactive/Victoria 3/mod/` 下。启动器中依次启用 Community Mod Framework、Realms of Exether、Tech & Res、昔穹国度汉化（如使用），最后启用本补丁。资源初始化在新开局时执行。已有存档可以使用招聘参数和满足条件的解除禁食期决议。
 
+## 贡献者 / Contributors
+
+**sleepyts** 发起了这个联动项目，提出玩法需求，在游玩中报告问题，并决定补丁的发布范围。**OpenAI Codex** 根据这些需求实现了补丁代码和构建工具，编写文档并执行构建验证。
+
+**sleepyts** initiated the project, defined gameplay requirements, reported issues during play, and chose what to release. **OpenAI Codex** implemented the patch and build tools, wrote the documentation, and ran the build checks.
+
 ## 维护与许可
 
 在 `mod/` 里直接编辑补丁自己的决议、定义和本地化。修改上游文件的合并逻辑在 `build.py`，中文界面的字体顺序在 `ui-fonts.json`。提交问题时请附游戏版本、订阅和加载顺序，以及构建错误或游戏内复现步骤。

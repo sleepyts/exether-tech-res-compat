@@ -22,6 +22,10 @@ Unofficial compatibility patch for Victoria 3 **1.15.x**, built against **1.15.2
 
 The builder detects Steam libraries from the client. Use `--steamapps PATH` for a custom game library or `--workshop PATH` for the directory ending in `workshop/content/529340`. Add `--ui-fonts` for the font preset or `--vanilla-hiring` to keep the base game's workforce group rules. Use `--output PATH` for a fresh output directory when rebuilding.
 
+## Contributors
+
+**sleepyts** initiated the project, defined gameplay requirements, reported issues during play, and chose what to release. **OpenAI Codex** implemented the patch and build tools, wrote the documentation, and ran the build checks.
+
 ## Development
 
 Edit the original decisions, defines, and localization in `mod/`. Edit `build.py` for changes to upstream integration. When reporting an issue, include the game version, load order, and either the build error or steps to reproduce the in-game behavior.
