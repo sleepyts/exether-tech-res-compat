@@ -152,6 +152,21 @@ for file,names in widgets.items():
 put('gui/zz_exether_shared_widgets.gui','types exether_compat_widgets {\n'+'\n'.join(declarations)+'\n}\n')
 rel='gui/ingame_hud.gui'
 put(rel,read(roe/rel).replace('naval_mission_map_list_panel = {}',''))
+# Keep Exether's map icons, but use the installed game's fleet selection handlers.
+rel = 'gui/map_markers.gui'
+map_markers = read(roe / rel)
+game_markers = read(game / rel)
+for pattern in (
+    r'^widget = \{\n\tname = "sea_node_movement_marker"\n.*?^\}',
+    r'^\ttype movement_marker_knob = container \{\n.*?^\t\}',
+):
+    current = re.findall(pattern, game_markers, re.MULTILINE | re.DOTALL)
+    if len(current) != 1 or 'OnSelectedFleetsRightClick' not in current[0]:
+        raise ValueError("Review the game's fleet map controls before building")
+    map_markers, count = re.subn(pattern, lambda _: current[0], map_markers, flags=re.MULTILINE | re.DOTALL)
+    if count != 1:
+        raise ValueError("Could not identify the corresponding Exether fleet map control")
+put(rel, map_markers)
 
 # The world conversion keeps quinine as an inaccessible placeholder.
 rel='common/technology/technologies/ztr_mr_society.txt'

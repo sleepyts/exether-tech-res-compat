@@ -1,0 +1,36 @@
+# Exether instantiates this type at both zoom levels. Define it before map_markers.gui.
+types exether_fleet_map_controls {
+    type exether_fleet_node_target = widget {
+        allow_outside = yes
+
+        icon = {
+            size = { 100% 100% }
+            block "node_image" { texture = "gfx/interface/map_markers/sea_node.dds" }
+            framesize = { 60 60 }
+            alwaystransparent = yes
+        }
+
+        # Cover both the node and its highlighted ring, drawn behind this control.
+        button = {
+            parentanchor = center
+            size = { 250% 250% }
+            tooltip_enabled = "[Not(RightClickMenuManager.IsSelectNavalMissionTypeForSeaNodeOpen)]"
+            tooltip = "SEA_NODE_MOVEMENT_MARKER_TOOLTIP"
+            onclick = "[InformationPanelBar.OpenSeaRegionPanelTab(SeaNodeMovementMarker.GetSeaNode.Self, 'navy')]"
+            onrightclick = "[SeaNodeMovementMarker.GetSeaNode.OnSelectedFleetsRightClick(PdxGuiWidget.AccessSelf)]"
+        }
+    }
+
+    type movement_marker_knob = container {
+        allow_outside = yes
+        exether_fleet_node_target = {
+            visible = "[Not(SeaNodeMovementMarker.HasActiveSupplyNetwork)]"
+            block "no_supply_size" { size = { 15 15 } }
+        }
+        exether_fleet_node_target = {
+            visible = "[SeaNodeMovementMarker.HasActiveSupplyNetwork]"
+            block "has_supply_size" { size = { 18 18 } }
+            blockoverride "node_image" { texture = "gfx/interface/map_markers/sea_node_have_supply.dds" }
+        }
+    }
+}

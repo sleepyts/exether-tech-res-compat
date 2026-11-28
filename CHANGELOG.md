@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+
+- 修复舰队海域分配。选中舰队并指定海军任务后，右键海域节点即可添加或移除该海域。重启游戏后可继续原存档。
+- Updated sea-node controls for Victoria 3 1.15.2. Select a fleet and its naval mission, then right-click a sea node to add or remove the region. Restart the game to use the update in an existing campaign.
+
 ## 1.1.3
 
 - Industry now buys godsblood wherever its production methods called for crude oil. Advanced drilling at godsblood deposits also yields godsblood. Refinery fuel outputs and the heavy-fuel substitution retain their original quantities.

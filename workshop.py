@@ -103,6 +103,7 @@ def package(built, output):
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         root = Path(temporary) / "Exether_TechRes_Workshop"
         shutil.copytree(Path(__file__).resolve().parent / "mod", root)
+        shutil.copytree(Path(__file__).resolve().parent / "workshop", root, dirs_exist_ok=True)
         meta_path = root / ".metadata/metadata.json"
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         meta.update(name="Exether × Tech & Res | Workshop Core", id="exether.techres.workshop.core",
