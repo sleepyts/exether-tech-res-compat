@@ -1,0 +1,64 @@
+# ai_value is evaluated in the candidate state. Keep each upstream base score.
+INJECT:building_manzoni_publishing_industry = {
+    ai_value = {
+        value = define:NAI|PRODUCTION_BUILDING_BASE_VALUE
+        if = {
+            limit = {
+                market = { mg:manzoni_prints = { exether_has_unmet_industry_demand = yes } }
+                owner = { exether_ai_lacks_first_industry = { BUILDING = building_manzoni_publishing_industry } }
+            }
+            add = 3000
+        }
+    }
+}
+
+INJECT:building_electronics_industry = {
+    ai_value = {
+        value = 2000 # Tech & Res sets a custom base for this building.
+        if = {
+            limit = {
+                OR = {
+                    market = { mg:copperwires = { exether_has_unmet_industry_demand = yes } }
+                    AND = {
+                        owner = { has_technology_researched = electrical_capacitors }
+                        market = { mg:electroniccomponents = { exether_has_unmet_industry_demand = yes } }
+                    }
+                }
+                owner = { exether_ai_lacks_first_industry = { BUILDING = building_electronics_industry } }
+            }
+            add = 2000
+        }
+    }
+}
+
+INJECT:building_mendelejew_hydrogenation_plants = {
+    ai_value = {
+        value = define:NAI|PRODUCTION_BUILDING_BASE_VALUE
+        if = {
+            limit = {
+                market = {
+                    OR = {
+                        mg:light_fuel = { exether_has_unmet_industry_demand = yes }
+                        mg:heavy_fuel = { exether_has_unmet_industry_demand = yes }
+                        mg:lubricant = { exether_has_unmet_industry_demand = yes }
+                    }
+                }
+                owner = { exether_ai_lacks_first_industry = { BUILDING = building_mendelejew_hydrogenation_plants } }
+            }
+            add = 2000
+        }
+    }
+}
+
+INJECT:building_thaumacore_foundry = {
+    ai_value = {
+        value = define:NAI|PRODUCTION_BUILDING_BASE_VALUE
+        if = {
+            limit = {
+                market = { mg:thaumacores = { exether_has_unmet_industry_demand = yes } }
+                owner = { exether_ai_lacks_first_industry = { BUILDING = building_thaumacore_foundry } }
+            }
+            add = 2000
+        }
+    }
+}

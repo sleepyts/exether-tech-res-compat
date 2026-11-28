@@ -6,6 +6,8 @@ Unofficial compatibility patch for Victoria 3 **1.15.x**, built against **1.15.2
 
 ## Install
 
+AI countries prioritize their first media park, electronics industry, oil refinery and thaumacore foundry when their market has unmet demand. The bonus ends when a matching building exists or is under construction. Restart the game and reload an existing campaign to use these rules.
+
 1. Install Python 3.9+ and download the Steam subscriptions listed below.
 2. Download **Source code (zip)** from the latest release and extract it. On Windows, double-click `Build-Windows.cmd`. Alternatively run `py -3 build.py` on Windows or `python3 build.py` on macOS or Linux.
 3. Copy the complete generated `dist/Exether_TechRes_115` folder into the game's user-data `mod` directory. On Windows this is under `Documents/Paradox Interactive/Victoria 3/`.

@@ -1,0 +1,19 @@
+# Country scope. A zero-level building can already have its first level queued.
+exether_ai_lacks_first_industry = {
+    is_ai = yes
+    country_has_building_type_levels = {
+        target = bt:$BUILDING$
+        value < 1
+    }
+    NOT = {
+        any_scope_building = {
+            is_building_type = $BUILDING$
+            is_under_construction = yes
+        }
+    }
+}
+
+# Market goods scope. Imports that cover demand do not need another producer.
+exether_has_unmet_industry_demand = {
+    market_goods_buy_orders > market_goods_sell_orders
+}
