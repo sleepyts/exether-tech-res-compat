@@ -1,0 +1,3 @@
+﻿NEconomy = {
+    MIN_POPS_PER_PROFESSION = 999
+}

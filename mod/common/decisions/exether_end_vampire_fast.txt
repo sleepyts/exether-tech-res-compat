@@ -1,0 +1,11 @@
+﻿exether_end_vampire_fast = {
+    is_shown = {
+        has_modifier = vampires_ascendant
+        has_modifier = modifier_vampire_fast
+    }
+    possible = { always = yes }
+    when_taken = {
+        remove_modifier = modifier_vampire_fast
+    }
+    ai_chance = { value = 0 }
+}

@@ -1,6 +1,8 @@
 # Realms of Exether × Tech & Res
 
-《维多利亚 3》1.15.x 的非官方联动补丁。本仓库提供构建脚本，从玩家本机安装的游戏和创意工坊订阅生成可供启动器加载的 Mod。已在 1.15.2 的本地文件上验证构建。
+[English](README.en.md) · [版本下载](https://github.com/sleepyts/exether-tech-res-compat/releases/latest) · [更新记录](CHANGELOG.md) · [反馈问题](https://github.com/sleepyts/exether-tech-res-compat/issues)
+
+《维多利亚 3》1.15.x 的非官方联动补丁。把 Tech & Res 的资源和工业接入 Exether 的奇幻地图，保留魔法产业和当地历法。已在游戏 1.15.2 的本地文件上验证构建。
 
 ## 玩法改动
 
@@ -22,16 +24,30 @@
 | [牛奶汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=2880069248) | 可选。已下载时会提取 Tech & Res 简中条目 |
 | [UNIPOLAR](https://steamcommunity.com/sharedfiles/filedetails/?id=3725477773) 和 [昔穹国度汉化](https://steamcommunity.com/sharedfiles/filedetails/?id=3284862608) | 可选。启用字体构建时需下载两者，游玩时可保持 UNIPOLAR 禁用 |
 
-在项目目录打开终端。把示例路径换成安装游戏的 Steam 库路径。
+从上方「版本下载」下载 **Source code (zip)** 并解压。Windows 玩家安装 Python 3.9+ 后，双击 `Build-Windows.cmd` 即可按默认设置生成补丁。脚本会从 Steam 的库列表查找游戏和订阅目录。
+
+也可以在解压后的目录打开终端手动构建：
 
 ```powershell
-py -3 build.py --steamapps "D:/SteamLibrary/steamapps"
+py -3 build.py
 ```
 
-要同时生成中英混排的界面字体配置，请在上面命令末尾加上 `--ui-fonts`。如果创意工坊与游戏分属两个库，用 `--workshop "E:/SteamLibrary/steamapps/workshop/content/529340"` 指定订阅目录。重新构建时可用 `--output` 指定一个新的输出目录。
+macOS 和 Linux 使用 `python3 build.py`。可选参数可以组合：
+
+| 参数 | 用途 |
+| --- | --- |
+| `--ui-fonts` | 加入中英混排字体。需要表中两项字体相关订阅 |
+| `--vanilla-hiring` | 保留原版招聘人群数量规则 |
+| `--steamapps "D:/SteamLibrary/steamapps"` | 手动指定游戏库 |
+| `--workshop "E:/SteamLibrary/steamapps/workshop/content/529340"` | 手动指定订阅内容目录 |
+| `--output <新目录>` | 指定输出目录。再次构建可使用新的输出位置 |
 
 ## 安装
 
 将生成的 `dist/Exether_TechRes_115` 整个文件夹放到文档目录的 `Paradox Interactive/Victoria 3/mod/` 下。启动器中依次启用 Community Mod Framework、Realms of Exether、Tech & Res、昔穹国度汉化（如使用），最后启用本补丁。资源初始化在新开局时执行。已有存档可以使用招聘参数和满足条件的解除禁食期决议。
 
-上游 Mod、翻译与字体素材归各自作者所有。仓库只分发构建工具和配置，游戏脚本及字体文件由构建工具在本机读取。
+## 维护与许可
+
+在 `mod/` 里直接编辑补丁自己的决议、定义和本地化。修改上游文件的合并逻辑在 `build.py`，中文界面的字体顺序在 `ui-fonts.json`。提交问题时请附游戏版本、订阅和加载顺序，以及构建错误或游戏内复现步骤。
+
+本项目的原创代码、配置和文档采用 [MIT 许可证](LICENSE)。游戏、上游 Mod、翻译和字体由各自作者提供，适用各自的许可条款。版本包分发构建工具和原创文件，使用时从本机安装内容生成完整补丁。

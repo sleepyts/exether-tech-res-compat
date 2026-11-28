@@ -3,16 +3,24 @@ import re,json,hashlib,random,collections
 import argparse
 import shutil
 from tempfile import TemporaryDirectory
+from steam_paths import steam_libraries
 
 parser = argparse.ArgumentParser(description="Build the Exether + Tech & Res compatibility mod from local Steam subscriptions.")
-parser.add_argument("--steamapps", required=True, type=Path, help="Steam library's steamapps directory")
+parser.add_argument("--steamapps", type=Path, help="Steam library's steamapps directory (auto-detected by default)")
 parser.add_argument("--workshop", type=Path, help="Override the workshop/content/529340 directory")
 parser.add_argument("--ui-fonts", action="store_true", help="Build the optional Chinese UI font configuration using UNIPOLAR and the RoE Chinese translation")
+parser.add_argument("--vanilla-hiring", action="store_true", help="Keep the base game's rules for the number of employee groups per profession")
 parser.add_argument("--output", type=Path, default=Path("dist/Exether_TechRes_115"), help="New directory for the finished mod")
 args = parser.parse_args()
-w = args.workshop or args.steamapps / "workshop/content/529340"
+libraries = steam_libraries()
+apps = args.steamapps or next((p for p in libraries if (p/"common/Victoria 3/game").is_dir()), None)
+if apps is None:
+    parser.error("Victoria 3 was not found. Pass --steamapps with the path to your game's steamapps folder.")
+required_ids = ("3279217222", "3472248460", "3594039791", "3385002128")
+workshops = [p / "workshop/content/529340" for p in [apps, *libraries]]
+w = args.workshop or next((p for p in workshops if all((p/i).is_dir() for i in required_ids)), workshops[0])
 roe,tr,old=[w/i for i in ('3279217222','3472248460','3594039791')]
-game = args.steamapps / "common/Victoria 3/game"
+game = apps / "common/Victoria 3/game"
 for required in (game, roe, tr, old, w/"3385002128"):
     if not required.is_dir():
         parser.error(f"Missing input directory: {required}")
@@ -30,11 +38,8 @@ def blocks(s):
     return re.finditer(r'(?ms)^([\w:]+)\s*=\s*\{(.*?)^\}',s)
 def rng(s): return random.Random(int.from_bytes(hashlib.sha256(s.encode()).digest()[:8],'big'))
 def inert(rel):put(rel,'# Earth-specific content omitted on the Exether map.\n')
-put('.metadata/metadata.json',json.dumps(dict(name='Exether + Tech & Res | 1.15 Compatibility',id='local.exether.techres.115',version='1.0.0',supported_game_version='1.15.*',short_description='Exether resource deposits, industry, technology and UI compatibility.',tags=['Gameplay'],relationships=[],game_custom_data=dict(multiplayer_synchronized=True)),indent=2))
-put('common/defines/zz_exether_hiring.txt', '''NEconomy = {
-    MIN_POPS_PER_PROFESSION = 999
-}
-''')
+source_mod = Path(__file__).resolve().parent / "mod"
+shutil.copytree(source_mod, out, ignore=shutil.ignore_patterns("zz_exether_hiring.txt") if args.vanilla_hiring else None)
 states={}
 areas=collections.defaultdict(list)
 for f in sorted((roe/'map_data/state_regions').glob('*.txt')):
@@ -103,7 +108,6 @@ s='\n'.join(line for line in s.splitlines() if not earth.match(line.strip()))
 put(rel,s.replace('year > 1950','year > 1292'))
 rel='common/game_rules/ztr_game_rules.txt'
 put(rel,read(tr/rel).replace('default = allow_ztr_decolonization_content','default = no_ztr_decolonization_content'))
-put('common/defines/zz_exether_calendar.txt','NGame = {\n    START_DATE = "1178.1.1"\n    END_DATE = "1378.1.1"\n}\n')
 def defs(folder,prefix):
     keys=set()
     for root in (game,roe,tr):
@@ -243,27 +247,6 @@ for root,rel in files:
     fixed=re.sub(comparison+ids,valid_scope,src)
     fixed=re.sub(r'\b'+ids+r'\s*=\s*this\b',valid_scope,fixed)
     if fixed!=src:put(rel,fixed)
-
-# The Masquerade's successful outcome leaves its indefinite fast on the
-# country after the journal buttons disappear, including in existing saves.
-put('common/decisions/exether_end_vampire_fast.txt', '''exether_end_vampire_fast = {
-    is_shown = {
-        has_modifier = vampires_ascendant
-        has_modifier = modifier_vampire_fast
-    }
-    possible = { always = yes }
-    when_taken = {
-        remove_modifier = modifier_vampire_fast
-    }
-    ai_chance = { value = 0 }
-}
-''')
-for language,title,description in [
-    ('simp_chinese','解除吸血鬼禁食期','避世潜藏已经结束。解除禁食令，恢复转化仪式。'),
-    ('english','End the Vampire Fast','The Masquerade has ended. Lift the fast and resume the initiation rites.'),
-]:
-    put(f'localization/{language}/exether_end_vampire_fast_l_{language}.yml',
-        f'\ufeffl_{language}:\n exether_end_vampire_fast: "{title}"\n exether_end_vampire_fast_desc: "{description}"\n')
 
 out.rename(args.output)
 staging.cleanup()

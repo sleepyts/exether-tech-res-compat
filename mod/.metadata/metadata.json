@@ -1,0 +1,14 @@
+{
+  "name": "Exether + Tech & Res | 1.15 Compatibility",
+  "id": "local.exether.techres.115",
+  "version": "1.1.0",
+  "supported_game_version": "1.15.*",
+  "short_description": "Exether resource deposits, industry, technology and UI compatibility.",
+  "tags": [
+    "Gameplay"
+  ],
+  "relationships": [],
+  "game_custom_data": {
+    "multiplayer_synchronized": true
+  }
+}
