@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5
+
+- 神血矿藏的内燃机井架直接产出 100 神血。水平钻井、水力压裂和二氧化碳强化开采也改为直接指定神血产出。
+- Combustion derricks now produce 100 godsblood directly. Horizontal drilling, hydraulic fracturing and enhanced recovery also specify godsblood as their output.
+
 ## 1.1.4
 
 - 修复舰队海域分配。选中舰队并指定海军任务后，右键海域节点即可添加或移除该海域。重启游戏后可继续原存档。

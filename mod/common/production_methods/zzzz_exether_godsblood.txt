@@ -1,5 +1,5 @@
 # Match the crude units in Tech & Res, including the signed heavy-fuel substitution.
-# These additive corrections keep upstream employment, emissions and refined goods.
+# Consumers use input adjustments. Drilling recipes specify godsblood as the output directly.
 
 INJECT:pm_advanced_alloying_techniques = {
     building_modifiers = {
@@ -46,20 +46,42 @@ INJECT:pm_catalytic_cracking = {
     }
 }
 
-INJECT:pm_co2_enhanced_oil_recovery = {
+REPLACE:pm_co2_enhanced_oil_recovery = {
+    texture = "gfx/interface/icons/production_method_icons/pm_carbon_capture.dds"
+    unlocking_technologies = { carbon_capture_storage }
+    unlocking_production_methods = { pm_oil_hydraulic_fracturing }
+    required_input_goods = electricity
+    state_modifiers = {
+        workforce_scaled = { state_pollution_generation_add = -5 }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_output_oil_add = -50
+            goods_input_electricity_add = 20
+            goods_input_water_add = 10
+            goods_input_engines_add = 10
             goods_output_godsblood_add = 50
         }
     }
 }
 
-INJECT:pm_combustion_derricks = {
+REPLACE:pm_combustion_derricks = {
+    texture = "gfx/interface/icons/production_method_icons/combustion_derricks.dds"
+    unlocking_technologies = { combustion_engine }
+    state_modifiers = {
+        workforce_scaled = { state_pollution_generation_add = 10 }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_output_oil_add = -100
+            goods_input_engines_add = 10
+            goods_input_electroniccomponents_add = 5
+            goods_input_light_fuel_add = 10
             goods_output_godsblood_add = 100
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 2000
+            building_employment_machinists_add = 1000
+            building_employment_engineers_add = 500
         }
     }
 }
@@ -136,20 +158,49 @@ INJECT:pm_oil-fired_plant_3 = {
     }
 }
 
-INJECT:pm_oil_horizontal_perforation = {
+REPLACE:pm_oil_horizontal_perforation = {
+    texture = "gfx/interface/icons/production_method_icons/pm_oil_horizontal_drilling.dds"
+    unlocking_technologies = { horizontal_drilling }
+    state_modifiers = {
+        workforce_scaled = { state_pollution_generation_add = 10 }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_output_oil_add = -210
+            goods_input_engines_add = 70
+            goods_input_electroniccomponents_add = 10
+            goods_input_light_fuel_add = 5
+            goods_input_electricity_add = 20
             goods_output_godsblood_add = 210
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 1000
+            building_employment_machinists_add = 1500
+            building_employment_engineers_add = 500
         }
     }
 }
 
-INJECT:pm_oil_hydraulic_fracturing = {
+REPLACE:pm_oil_hydraulic_fracturing = {
+    texture = "gfx/interface/icons/production_method_icons/pm_oil_fracking.dds"
+    unlocking_technologies = { hydraulic_fracturing }
+    state_modifiers = {
+        workforce_scaled = { state_pollution_generation_add = 15 }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_output_oil_add = -380
+            goods_input_engines_add = 120
+            goods_input_robotics_add = 25
+            goods_input_water_add = 35
+            goods_input_light_fuel_add = 5
+            goods_input_electricity_add = 30
             goods_output_godsblood_add = 380
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 1000
+            building_employment_machinists_add = 1000
+            building_employment_engineers_add = 500
         }
     }
 }
