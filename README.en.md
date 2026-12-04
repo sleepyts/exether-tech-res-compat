@@ -4,7 +4,7 @@
 
 Unofficial compatibility patch for Victoria 3 **1.15.x**, built against **1.15.2**. It places Tech & Res deposits on the Exether map, integrates industrial and magical production methods, adapts dates to the 1178–1378 calendar, and fixes UI and technology references. The default patch raises the workforce group setting to 999 and lets a country end its vampire fast after completing the Masquerade.
 
-Nine generic companies connect Exether industries with Tech & Res power, manufacturing, mining and other sectors. One level 5 core building in an incorporated state satisfies a company's industry requirement. Refineries, oil-fired power plants and other industrial users consume godsblood, and advanced drilling at godsblood deposits produces it. Refined fuels and lubricants retain their uses.
+Nine generic companies connect Exether industries with Tech & Res power, manufacturing, mining and other sectors. One level 5 core building in an incorporated state satisfies a company's industry requirement. Refineries, oil-fired power plants and other industrial users consume godsblood, and advanced drilling at godsblood deposits produces it. Gas wells yield 5/10/30/70 godsblood alongside their normal gas output. Heating, fuel efficiency technologies and military costs also use godsblood. Refined fuels and lubricants retain their uses.
 
 AI countries prioritize their first media park, electronics industry, oil refinery and thaumacore foundry when their market has unmet demand. The bonus ends when a matching building exists or is under construction. Restart the game and reload an existing campaign to use these rules.
 

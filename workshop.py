@@ -8,6 +8,9 @@ import tempfile
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from resource_goods import ECONOMIC_FILES, convert_crude
+from steam_paths import steam_libraries
+
 
 def write(root, path, content):
     target = root / path
@@ -96,7 +99,67 @@ def write_automation(root):
         write(root, f"localization/{lang}/exether_electric_l_{lang}.yml", "\n".join([f"l_{lang}:", *lines]) + "\n")
 
 
-def package(built, output):
+def write_economic_overrides(root, libraries):
+    game = next(p / "common/Victoria 3/game" for p in libraries if (p / "common/Victoria 3/game").is_dir())
+    providers = [game]
+    for item in ("3385002128", "3279217222", "3472248460"):
+        rel = Path("workshop/content/529340") / item
+        providers.append(next(p / rel for p in libraries if (p / rel).is_dir()))
+    providers.append(root)
+    selected = {Path(name) for _, name in ECONOMIC_FILES}
+    # Replay only affected objects with their original INJECT sequence. This
+    # retains signed military fuel substitutions without injecting them twice.
+    declaration = re.compile(r"(?m)^[ \t]*(?:([A-Z_]+):)?([\w.-]+)\s*=\s*\{")
+    tokens = re.compile(r'"[^"\n]*"|[{}]')
+    for folder in sorted({path.parent for path in selected}):
+        files = {}
+        for provider in providers:
+            base = provider / "common" / folder
+            meta = provider / ".metadata/metadata.json"
+            if meta.is_file():
+                replace = json.loads(meta.read_text(encoding="utf-8-sig")).get("game_custom_data", {}).get("replace_paths", [])
+                if ("common/" + folder.as_posix()) in replace:
+                    files.clear()
+            files.update((p.relative_to(base), p) for p in base.rglob("*.txt"))
+        chains = {}
+        for filename, path in sorted(files.items(), key=lambda item: item[0].as_posix()):
+            text = re.sub(r'("[^"\n]*")|#[^\n]*', lambda m: m[1] or "", path.read_text(encoding="utf-8-sig"))
+            end = 0
+            for m in declaration.finditer(text):
+                if m.start() < end:
+                    continue
+                depth = 1
+                for token in tokens.finditer(text, m.end()):
+                    depth += (token[0] == "{") - (token[0] == "}")
+                    if not depth:
+                        break
+                if depth:
+                    raise ValueError(f"Unclosed object in {path}: {m[2]}")
+                end = token.end()
+                body = text[m.end()-1:end]
+                mode, key = m[1] or "", m[2]
+                if mode.startswith("TRY_") and key not in chains:
+                    continue
+                fixed = convert_crude(body) if folder / filename in selected else body
+                if "INJECT" not in mode:
+                    chains[key] = []
+                chains.setdefault(key, []).append((mode, fixed, fixed != body))
+        stages = {}
+        for key, chain in sorted(chains.items()):
+            if not any(changed for _, _, changed in chain):
+                continue
+            if "INJECT" in chain[0][0]:
+                raise ValueError(f"Missing base declaration for {key}")
+            for index, (mode, body, _) in enumerate(chain):
+                if "@" in body:
+                    raise ValueError(f"Review file-scoped constants in {key}")
+                body = "\n".join(line.rstrip() for line in body.splitlines() if line.strip())
+                stages.setdefault(index, []).append(f"{mode if index else 'REPLACE'}:{key} = {body}")
+        for index, objects in stages.items():
+            write(root, Path("common") / folder / f"zzzzzz_exether_resource_{index:02}.txt", "\n\n".join(objects) + "\n")
+
+
+def package(built, output, libraries):
     if output.exists():
         raise FileExistsError(output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -121,6 +184,7 @@ def package(built, output):
         if not re.fullmatch(r"(?:\s*INJECT:building_\w+\s*=\s*\{\s*production_method_groups\s*=\s*\{(?:\s+pmg_\w+)+\s*\}\s*\}\s*)+", links):
             raise ValueError("Review building injections before packaging")
         write(root, path, links)
+        write_economic_overrides(root, libraries)
         write(root, "common/history/global/ztr_global.txt",
               "GLOBAL = {\n    create_tech_and_res_resource_deposits = yes\n    every_country = {\n"
               "        ztr_development_initialize = yes\n        trigger_event = ztr_economic_update.1\n    }\n}\n")
@@ -150,5 +214,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("built", type=Path, help="Full local build produced by build.py")
     parser.add_argument("output", type=Path, help="New zip path")
+    parser.add_argument("--steamapps", type=Path, action="append", default=[], help="Additional Steam library")
     args = parser.parse_args()
-    package(args.built, args.output)
+    package(args.built, args.output, args.steamapps + steam_libraries())

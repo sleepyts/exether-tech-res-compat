@@ -10,6 +10,8 @@ An unofficial Victoria 3 **1.15.x** patch that brings Tech & Res deposits and in
 下载版本页的源码 ZIP，解压并安装下方列出的 Steam 订阅和 Python 3.9+。Windows 双击 `Build-Windows.cmd`，再将生成的 `dist/Exether_TechRes_115` 复制到游戏的用户模组目录。  
 Download and extract the release source ZIP, install Python 3.9+ and the required Steam subscriptions, then run `Build-Windows.cmd` on Windows or `python3 build.py` on macOS/Linux. Copy the generated `dist/Exether_TechRes_115` folder into your Victoria 3 user mod directory. See the [English guide](README.en.md) for dependencies and load order.
 
+1.1.6 的天然气井四档在产气的同时分别产出 5、10、30、70 神血。工坊版和本地版均已适配工业原料、供暖、节油科技和相关军需。已有存档重启游戏后载入即可。
+
 ## 玩法改动
 
 - 九家通用公司将昔穹与 Tech & Res 的电力、重工业、采矿等产业连在一起。已整合地区的任一主营建筑达到 5 级即可满足该公司的产业条件。

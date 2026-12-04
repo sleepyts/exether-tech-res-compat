@@ -1,49 +1,152 @@
-# Match the crude units in Tech & Res, including the signed heavy-fuel substitution.
-# Consumers use input adjustments. Drilling recipes specify godsblood as the output directly.
+﻿# Use the Exether crude good while preserving Tech & Res recipe IDs, co-products and signed substitutions.
 
-INJECT:pm_advanced_alloying_techniques = {
+REPLACE:pm_advanced_alloying_techniques = {
+    texture = "gfx/interface/icons/production_method_icons/pm_advanced_alloying_techniques.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 10
+        }
+    }
+    unlocking_technologies = {
+        silicon
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -10
+            goods_input_electricity_add = 10
+            goods_input_advancedores_add = 10
+            goods_input_commonores_add = 55
             goods_input_godsblood_add = 10
+            goods_input_copper_add = 20
+            goods_output_alloys_add = 130
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2500
+            building_employment_machinists_add = 1250
+            building_employment_engineers_add = 500
+            building_employment_shopkeepers_add = 500
+        }
+    }
+    required_input_goods = electricity
+}
+
+REPLACE:pm_advanced_base = {
+    texture = "gfx/interface/icons/production_method_icons/refining3.dds"
+    unlocking_technologies = {
+        neoliberism
+    }
+    state_modifiers = {
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_output_wood_add = 400
+            goods_output_water_add = 400
+            goods_output_iron_add = 400
+            goods_output_coal_add = 400
+            goods_output_sulfur_add = 400
+            goods_output_bauxite_add = 400
+            goods_output_lead_add = 400
+            goods_output_copper_add = 400
+            goods_output_commonores_add = 400
+            goods_output_advancedores_add = 400
+            goods_output_rare_earths_add = 400
+            goods_output_tools_add = 400
+            goods_output_paper_add = 400
+            goods_output_light_fuel_add = 400
+            goods_output_godsblood_add = 400
+            goods_output_gas_add = 400
+        }
+        level_scaled = {
+            building_employment_machinists_add = 10000
         }
     }
 }
 
-INJECT:pm_airport_oil = {
+REPLACE:pm_airport_oil = {
+    texture = "gfx/interface/icons/production_method_icons/pm_airport_oil.dds"
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -7
             goods_input_godsblood_add = 7
         }
     }
 }
 
-INJECT:pm_antibiotics_pharmaceuticals = {
+REPLACE:pm_antibiotics_pharmaceuticals = {
+    texture = "gfx/interface/icons/production_method_icons/pm_antibiotics_pharmaceuticals.dds"
+    unlocking_technologies = {
+        antibiotics
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -20
+            goods_input_glass_add = 20
+            goods_input_water_add = 5
+            goods_input_fertilizer_add = 25
             goods_input_godsblood_add = 20
+            goods_input_electricity_add = 5
+            goods_output_pharmaceuticals_add = 95
+        }
+        level_scaled = {
+            building_employment_laborers_add = 1500
+            building_employment_machinists_add = 750
+            building_employment_engineers_add = 500
+            building_employment_academics_add = 250
         }
     }
+    required_input_goods = electricity
 }
 
-INJECT:pm_automation_HFO_fuel = {
+REPLACE:pm_automation_HFO_fuel = {
+    texture = "gfx/interface/icons/production_method_icons/pm_automation_HFO_fuel.dds"
+    unlocking_technologies = {
+        vacuum_distillation
+    }
+    unlocking_production_methods = {
+        pm_oil-fired_plant_3
+    }
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = -10
+        }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = 25
+            goods_input_heavy_fuel_add = 15
             goods_input_godsblood_add = -25
+            goods_output_global_electricity_add = 10
         }
+    }
+    unlocking_laws = {
+        law_modern_national_electric_system
     }
 }
 
-INJECT:pm_catalytic_cracking = {
-    building_modifiers = {
+REPLACE:pm_catalytic_cracking = {
+    texture = "gfx/interface/icons/production_method_icons/pm_catalytic_cracking.dds"
+    state_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -90
-            goods_input_godsblood_add = 90
+            state_pollution_generation_add = 10
         }
     }
+    unlocking_technologies = {
+        enhanced_cracking_distillation
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_electricity_add = 20
+            goods_input_electroniccomponents_add = 10
+            goods_input_engines_add = 25
+            goods_input_advancedores_add = 1
+            goods_input_godsblood_add = 90
+            goods_output_light_fuel_add = 105
+            goods_output_lubricant_add = 30
+            goods_output_sulfur_add = 5
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2250
+            building_employment_machinists_add = 1250
+            building_employment_engineers_add = 350
+        }
+    }
+    required_input_goods = electricity
 }
 
 REPLACE:pm_co2_enhanced_oil_recovery = {
@@ -86,75 +189,341 @@ REPLACE:pm_combustion_derricks = {
     }
 }
 
-INJECT:pm_fractional_distillation = {
+REPLACE:pm_fractional_distillation = {
+    texture = "gfx/interface/icons/production_method_icons/patent_stills.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 10
+        }
+    }
+    unlocking_technologies = {
+        oil_distillation
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -65
             goods_input_godsblood_add = 65
+            goods_input_engines_add = 5
+            goods_output_light_fuel_add = 30
+            goods_output_lubricant_add = 15
+            goods_output_heavy_fuel_add = 25
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2000
+            building_employment_machinists_add = 1250
+            building_employment_engineers_add = 350
         }
     }
 }
 
-INJECT:pm_hydrotreated_biofuels = {
+REPLACE:pm_gas_combustion_derricks = {
+    texture = "gfx/interface/icons/production_method_icons/pm_gas_combustion_derricks.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 10
+        }
+    }
+    unlocking_technologies = {
+        gas_turbine
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -40
+            goods_input_engines_add = 15
+            goods_input_electroniccomponents_add = 5
+            goods_input_light_fuel_add = 5
+            goods_output_gas_add = 95
+            goods_output_godsblood_add = 10
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 2000
+            building_employment_machinists_add = 1000
+            building_employment_engineers_add = 500
+        }
+    }
+}
+
+REPLACE:pm_gas_horizontal_perforation = {
+    texture = "gfx/interface/icons/production_method_icons/pm_gas_horizontal_drilling.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 10
+        }
+    }
+    unlocking_technologies = {
+        horizontal_drilling
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_engines_add = 50
+            goods_input_electroniccomponents_add = 5
+            goods_input_light_fuel_add = 5
+            goods_input_electricity_add = 25
+            goods_output_gas_add = 180
+            goods_output_godsblood_add = 30
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 500
+            building_employment_machinists_add = 1500
+            building_employment_engineers_add = 500
+        }
+    }
+}
+
+REPLACE:pm_gas_hydraulic_fracturing = {
+    texture = "gfx/interface/icons/production_method_icons/pm_gas_fracking.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 15
+        }
+    }
+    unlocking_technologies = {
+        hydraulic_fracturing
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_engines_add = 90
+            goods_input_robotics_add = 20
+            goods_input_water_add = 20
+            goods_input_light_fuel_add = 5
+            goods_input_electricity_add = 30
+            goods_output_gas_add = 320
+            goods_output_godsblood_add = 70
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 500
+            building_employment_machinists_add = 1000
+            building_employment_engineers_add = 500
+        }
+    }
+}
+
+REPLACE:pm_gas_steam_derricks = {
+    texture = "gfx/interface/icons/production_method_icons/pm_gas_steam_derricks.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 5
+        }
+    }
+    unlocking_technologies = {
+        natural_gas_extraction
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_engines_add = 5
+            goods_input_coal_add = 10
+            goods_output_gas_add = 50
+            goods_output_godsblood_add = 5
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 3000
+            building_employment_machinists_add = 1000
+            building_employment_engineers_add = 500
+        }
+    }
+}
+
+REPLACE:pm_hydrotreated_biofuels = {
+    texture = "gfx/interface/icons/production_method_icons/pm_hydrotreated_biofuels.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 5
+        }
+    }
+    unlocking_technologies = {
+        biorefining
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_electricity_add = 20
+            goods_input_electroniccomponents_add = 10
+            goods_input_engines_add = 25
+            goods_input_fertilizer_add = 20
+            goods_input_grain_add = 30
             goods_input_godsblood_add = 40
+            goods_output_light_fuel_add = 110
+            goods_output_heavy_fuel_add = 5
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2250
+            building_employment_machinists_add = 1250
+            building_employment_engineers_add = 350
         }
     }
+    required_input_goods = electricity
 }
 
-INJECT:pm_nitrogen_fixation = {
+REPLACE:pm_nitrogen_fixation = {
+    texture = "gfx/interface/icons/production_method_icons/nitrogen_fixation.dds"
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 15
+        }
+    }
+    unlocking_technologies = {
+        nitrogen_fixation
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -20
+            goods_input_sulfur_add = 40
             goods_input_godsblood_add = 20
+            goods_input_iron_add = 15
+            goods_input_water_add = 4
+            goods_input_commonores_add = 10
+            goods_output_fertilizer_add = 200
+        }
+        level_scaled = {
+            building_employment_shopkeepers_add = 500
+            building_employment_laborers_add = 1000
+            building_employment_machinists_add = 2000
+            building_employment_engineers_add = 1500
         }
     }
 }
 
-INJECT:pm_ogm = {
+REPLACE:pm_ogm = {
+    texture = "gfx/interface/icons/production_method_icons/pm_ogm.dds"
+    unlocking_technologies = {
+        genetic_engineering
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -5
+            goods_input_fertilizer_add = 25
             goods_input_godsblood_add = 5
+            goods_input_pharmaceuticals_add = 5
+            goods_output_grain_add = 120
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2500
+            building_employment_farmers_add = 2000
         }
     }
 }
 
-INJECT:pm_ogm_building_rice_farm = {
+REPLACE:pm_ogm_building_rice_farm = {
+    texture = "gfx/interface/icons/production_method_icons/pm_ogm.dds"
+    unlocking_technologies = {
+        genetic_engineering
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -5
+            goods_input_fertilizer_add = 40
             goods_input_godsblood_add = 5
+            goods_input_pharmaceuticals_add = 5
+            goods_output_grain_add = 210
+        }
+        level_scaled = {
+            building_employment_laborers_add = 5000
+            building_employment_farmers_add = 4000
         }
     }
 }
 
-INJECT:pm_oil-fired_plant = {
+REPLACE:pm_oil-fired_plant = {
+    texture = "gfx/interface/icons/production_method_icons/oil_fired_plant.dds"
+    replacement_if_valid = pm_oil-fired_plant_2
+    is_hidden_when_unavailable = yes
+    unlocking_technologies = {
+        oil_turbine
+    }
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 50
+        }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -25
+            goods_input_batteries_add = 2
+            goods_input_engines_add = 7
+            goods_input_water_add = 3
+            goods_input_copperwires_add = 3
             goods_input_godsblood_add = 25
+            goods_output_electricity_add = 85
+            goods_output_global_electricity_add = 9
         }
+        level_scaled = {
+            building_employment_laborers_add = 200
+            building_employment_machinists_add = 600
+            building_employment_engineers_add = 200
+        }
+    }
+    unlocking_laws = {
+        law_no_national_electric_system
+    }
+    disallowing_laws = {
+        law_active_restoration
     }
 }
 
-INJECT:pm_oil-fired_plant_2 = {
+REPLACE:pm_oil-fired_plant_2 = {
+    texture = "gfx/interface/icons/production_method_icons/oil_fired_plant.dds"
+    is_hidden_when_unavailable = yes
+    unlocking_technologies = {
+        oil_turbine
+    }
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 50
+        }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -25
+            goods_input_batteries_add = 2
+            goods_input_engines_add = 7
+            goods_input_water_add = 3
+            goods_input_copperwires_add = 3
             goods_input_godsblood_add = 25
+            goods_output_electricity_add = 50
+            goods_output_global_electricity_add = 55
         }
+        level_scaled = {
+            building_employment_laborers_add = 200
+            building_employment_machinists_add = 525
+            building_employment_engineers_add = 200
+        }
+    }
+    unlocking_laws = {
+        law_national_electric_system
+    }
+    disallowing_laws = {
+        law_active_restoration
     }
 }
 
-INJECT:pm_oil-fired_plant_3 = {
+REPLACE:pm_oil-fired_plant_3 = {
+    texture = "gfx/interface/icons/production_method_icons/oil_fired_plant.dds"
+    is_hidden_when_unavailable = yes
+    unlocking_technologies = {
+        oil_turbine
+    }
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 50
+        }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -25
+            goods_input_batteries_add = 2
+            goods_input_engines_add = 7
+            goods_input_water_add = 3
+            goods_input_copperwires_add = 3
             goods_input_godsblood_add = 25
+            goods_output_electricity_add = 9
+            goods_output_global_electricity_add = 90
         }
+        level_scaled = {
+            building_employment_laborers_add = 200
+            building_employment_machinists_add = 475
+            building_employment_engineers_add = 200
+        }
+    }
+    unlocking_laws = {
+        law_modern_national_electric_system
+    }
+    disallowing_laws = {
+        law_active_restoration
     }
 }
 
@@ -205,38 +574,162 @@ REPLACE:pm_oil_hydraulic_fracturing = {
     }
 }
 
-INJECT:pm_synthetic_pesticides = {
+REPLACE:pm_postwar_base = {
+    texture = "gfx/interface/icons/production_method_icons/refining2.dds"
+    unlocking_technologies = {
+        neoimperialism
+    }
+    state_modifiers = {
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -3
+            goods_output_wood_add = 300
+            goods_output_water_add = 300
+            goods_output_iron_add = 300
+            goods_output_coal_add = 300
+            goods_output_sulfur_add = 300
+            goods_output_bauxite_add = 300
+            goods_output_lead_add = 300
+            goods_output_copper_add = 300
+            goods_output_commonores_add = 300
+            goods_output_advancedores_add = 300
+            goods_output_tools_add = 300
+            goods_output_paper_add = 300
+            goods_output_light_fuel_add = 300
+            goods_output_godsblood_add = 300
+            goods_output_gas_add = 300
+        }
+        level_scaled = {
+            building_employment_machinists_add = 10000
+        }
+    }
+}
+
+REPLACE:pm_prewar_base = {
+    texture = "gfx/interface/icons/production_method_icons/refining1.dds"
+    state_modifiers = {
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_output_wood_add = 200
+            goods_output_water_add = 200
+            goods_output_iron_add = 200
+            goods_output_coal_add = 200
+            goods_output_sulfur_add = 200
+            goods_output_bauxite_add = 200
+            goods_output_lead_add = 200
+            goods_output_copper_add = 200
+            goods_output_commonores_add = 200
+            goods_output_godsblood_add = 200
+        }
+        level_scaled = {
+            building_employment_machinists_add = 10000
+        }
+    }
+}
+
+REPLACE:pm_synthetic_pesticides = {
+    texture = "gfx/interface/icons/production_method_icons/pm_synthetic_pesticides.dds"
+    unlocking_technologies = {
+        synthetic_pesticides
+    }
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 5
+        }
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_fertilizer_add = 20
             goods_input_godsblood_add = 3
+            goods_input_pharmaceuticals_add = 1
+            goods_output_grain_add = 90
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2500
+            building_employment_farmers_add = 2000
         }
     }
 }
 
-INJECT:pm_synthetic_pesticides_building_rice_farm = {
+REPLACE:pm_synthetic_pesticides_building_rice_farm = {
+    texture = "gfx/interface/icons/production_method_icons/pm_synthetic_pesticides.dds"
+    unlocking_technologies = {
+        synthetic_pesticides
+    }
+    state_modifiers = {
+        workforce_scaled = {
+            state_pollution_generation_add = 5
+        }
+    }
     building_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -5
+            goods_input_fertilizer_add = 25
             goods_input_godsblood_add = 5
+            goods_output_grain_add = 170
+        }
+        level_scaled = {
+            building_employment_laborers_add = 5000
+            building_employment_farmers_add = 4000
         }
     }
 }
 
-INJECT:pm_thermal_cracking = {
-    building_modifiers = {
+REPLACE:pm_thermal_cracking = {
+    texture = "gfx/interface/icons/production_method_icons/pm_thermal_cracking.dds"
+    state_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -90
-            goods_input_godsblood_add = 90
+            state_pollution_generation_add = 10
         }
     }
+    unlocking_technologies = {
+        thermal_cracking
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_electricity_add = 15
+            goods_input_electroniccomponents_add = 10
+            goods_input_engines_add = 10
+            goods_input_godsblood_add = 90
+            goods_output_light_fuel_add = 65
+            goods_output_lubricant_add = 25
+            goods_output_heavy_fuel_add = 10
+            goods_output_coal_add = 20
+            goods_output_sulfur_add = 5
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2250
+            building_employment_machinists_add = 1250
+            building_employment_engineers_add = 350
+        }
+    }
+    required_input_goods = electricity
 }
 
-INJECT:pm_vacuum_distillation = {
-    building_modifiers = {
+REPLACE:pm_vacuum_distillation = {
+    texture = "gfx/interface/icons/production_method_icons/pm_vacuum_distillation.dds"
+    state_modifiers = {
         workforce_scaled = {
-            goods_input_oil_add = -90
-            goods_input_godsblood_add = 90
+            state_pollution_generation_add = 10
         }
     }
+    unlocking_technologies = {
+        vacuum_distillation
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_electricity_add = 15
+            goods_input_electroniccomponents_add = 10
+            goods_input_engines_add = 5
+            goods_input_godsblood_add = 90
+            goods_output_lubricant_add = 50
+            goods_output_heavy_fuel_add = 70
+        }
+        level_scaled = {
+            building_employment_laborers_add = 2250
+            building_employment_machinists_add = 1250
+            building_employment_engineers_add = 350
+        }
+    }
+    required_input_goods = electricity
 }

@@ -4,6 +4,7 @@ import argparse
 import shutil
 from tempfile import TemporaryDirectory
 from steam_paths import steam_libraries
+from resource_goods import ECONOMIC_FILES, convert_crude
 
 parser = argparse.ArgumentParser(description="Build the Exether + Tech & Res compatibility mod from local Steam subscriptions.")
 parser.add_argument("--steamapps", type=Path, help="Steam library's steamapps directory (auto-detected by default)")
@@ -234,6 +235,17 @@ for root,rel in files:
     fixed=re.sub(comparison+ids,valid_scope,src)
     fixed=re.sub(r'\b'+ids+r'\s*=\s*this\b',valid_scope,fixed)
     if fixed!=src:put(rel,fixed)
+
+# Use the same commodity for both the base military costs and T&R's signed
+# fuel substitutions. Only change script operands, never textures or object IDs.
+sources = {'game': game, 'roe': roe, 'tr': tr}
+for provider, filename in ECONOMIC_FILES:
+    rel = Path('common') / filename
+    source = out / rel if (out / rel).exists() else sources[provider] / rel
+    original = read(source)
+    converted = convert_crude(original)
+    if converted != original:
+        put(rel, converted)
 
 out.rename(args.output)
 staging.cleanup()

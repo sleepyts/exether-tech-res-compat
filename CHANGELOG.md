@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.6
+
+- 天然气井四档伴生原油改为等量神血（5、10、30、70），三个经济基础档位的原油产出也改为神血。17 个工业配方直接指定神血投入，保留成品燃料及原有替代量。
+- 工坊版和本地完整版均已适配供暖、节油科技、能源建筑 AI、商品筛选、相关军需和造舰成本。
+- Gas wells now yield 5/10/30/70 godsblood alongside their usual gas. The three economic baseline tiers also supply godsblood. Seventeen industrial methods use godsblood directly and retain refined fuels and signed substitutions.
+- Both the Workshop and full local builds switch heating, efficiency technologies, energy AI, goods filters and relevant military and ship costs to the Exether commodity.
+
 ## 1.1.5
 
 - 神血矿藏的内燃机井架直接产出 100 神血。水平钻井、水力压裂和二氧化碳强化开采也改为直接指定神血产出。
