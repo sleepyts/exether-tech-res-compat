@@ -1,0 +1,23 @@
+﻿REPLACE:pmg_base_building_power_plant = {
+    texture = "gfx/interface/icons/generic_icons/mixed_icon_base.dds"
+    production_methods = {
+        pm_hydroelectric_plant
+        pm_early_power_plant
+        pm_coal-fired_plant
+        pm_oil-fired_plant
+        pm_gas-fired_plant
+        pm_nuclear-fission_plant
+        pm_exether_anima_plant_national
+        pm_early_power_plant_2
+        pm_coal-fired_plant_2
+        pm_oil-fired_plant_2
+        pm_gas-fired_plant_2
+        pm_nuclear-fission_plant_2
+        pm_exether_anima_plant_modern
+        pm_early_power_plant_3
+        pm_coal-fired_plant_3
+        pm_oil-fired_plant_3
+        pm_gas-fired_plant_3
+        pm_nuclear-fission_plant_3
+    }
+}

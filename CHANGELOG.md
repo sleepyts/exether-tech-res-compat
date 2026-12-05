@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.7
+
+常规发电厂在接入国家电网和升级现代电网时，会沿用各地区原来的发电方式，只要新法律允许对应配方。例如，燃煤电厂会切到并网燃煤。魂能工厂也有两档并网配方，每级分别产出 12 魂能和 13 国家电力，或 3 魂能和 22 国家电力。
+
+已有存档重启后可使用。若升级前就已发生配方回退，可在建筑面板重新选择原燃料。已核对发行包和两阶段的六类配方映射，尚未进游戏实测。
+
+When a national grid goes online or is modernized, each conventional power plant keeps its existing generation method if the corresponding recipe is available. Coal plants continue burning coal. Anima plants now supply 12 local and 13 national electricity per level on the national grid, or 3 local and 22 national on the modern grid.
+
+Restart and reload to use the patch. If a prior grid transition already changed a plant’s fuel, reselect the original fuel in the building panel. The package and six generation methods at both grid stages were checked against the game scripts. In-game testing is pending.
+
 ## 1.1.6
 
 - 天然气井四档伴生原油改为等量神血（5、10、30、70），三个经济基础档位的原油产出也改为神血。17 个工业配方直接指定神血投入，保留成品燃料及原有替代量。

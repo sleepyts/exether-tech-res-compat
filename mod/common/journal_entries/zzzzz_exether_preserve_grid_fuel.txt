@@ -1,0 +1,109 @@
+﻿REPLACE:je_national_electric_system = {
+	icon = "gfx/interface/icons/goods_icons/electrical_generation.dds"
+	group = je_group_technology
+
+	activation_description = {
+		always = yes
+	}
+
+	possible = {
+		#JE
+		has_variable = national_electric_system_started
+	}
+
+	immediate = {
+		ztr_update_national_electric_system_progress = yes
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			ztr_update_national_electric_system_progress = yes
+		}
+	}
+
+	on_yearly_pulse = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				every_scope_state = {
+					limit = {
+						NOR = {
+							has_building = building_power_grid_station
+							any_scope_building = {
+								is_building_type = building_power_grid_station
+								is_under_construction = yes
+							}
+						}
+					}
+					create_building = {
+						building = building_power_grid_station
+						level = 1
+					}
+				}
+			}
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_standard_completion_conclusion_desc
+		trigger = {
+			any_scope_state = {
+				filter = {
+					is_incorporated = yes
+				}
+				custom_tooltip = {
+					text = je_national_electric_system_complete_tt
+					has_building = building_power_grid_station
+				}
+				percent = 1
+			}
+		}
+		effect = {
+			ztr_update_national_electric_system_progress = yes
+			add_modifier = {
+				name = national_electric_system_transition_boost
+				years = 10
+				is_decaying = yes
+			}
+			exether_enact_grid = {
+				GRID_LAW = law_national_electric_system
+				ANIMA = pm_exether_anima_plant_national
+				EARLY = pm_early_power_plant_2
+				COAL = pm_coal-fired_plant_2
+				OIL = pm_oil-fired_plant_2
+				GAS = pm_gas-fired_plant_2
+				NUCLEAR = pm_nuclear-fission_plant_2
+			}
+			ztr_clear_national_electric_system_progress = yes
+			remove_variable = national_electric_system_started
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_national_electric_system_status
+				trigger = {
+					always = yes
+				}
+			}
+		}
+	}
+
+	current_value = {
+		value = var:ztr_nes_states_with_grid_var
+	}
+	goal_add_value = {
+		value = var:ztr_nes_states_total_var
+	}
+
+	weight = 100
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	transferable = no
+	progressbar = yes
+}

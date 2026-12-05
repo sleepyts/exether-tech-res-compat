@@ -1,0 +1,66 @@
+﻿REPLACE:pm_hydroelectric_plant = {
+    texture = "gfx/interface/icons/production_method_icons/hydroelectric_plant.dds"
+    is_hidden_when_unavailable = yes
+    disallowing_laws = { law_national_electric_system law_modern_national_electric_system }
+    replacement_if_valid = pm_exether_anima_plant_national
+    state_modifiers = {
+        workforce_scaled = { state_veil_integrity_contribution = 10 }
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_ectoplasm_add = 5
+            goods_input_engines_add = 4
+            goods_output_electricity_add = 25
+        }
+        level_scaled = {
+            building_employment_laborers_add = 500
+            building_employment_machinists_add = 400
+            building_employment_engineers_add = 100
+        }
+    }
+}
+
+pm_exether_anima_plant_national = {
+    texture = "gfx/interface/icons/production_method_icons/hydroelectric_plant.dds"
+    is_hidden_when_unavailable = yes
+    unlocking_laws = { law_national_electric_system }
+    replacement_if_valid = pm_exether_anima_plant_modern
+    state_modifiers = {
+        workforce_scaled = { state_veil_integrity_contribution = 10 }
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_ectoplasm_add = 5
+            goods_input_engines_add = 4
+            goods_output_electricity_add = 12
+            goods_output_global_electricity_add = 13
+        }
+        level_scaled = {
+            building_employment_laborers_add = 500
+            building_employment_machinists_add = 400
+            building_employment_engineers_add = 100
+        }
+    }
+}
+
+pm_exether_anima_plant_modern = {
+    texture = "gfx/interface/icons/production_method_icons/hydroelectric_plant.dds"
+    is_hidden_when_unavailable = yes
+    unlocking_laws = { law_modern_national_electric_system }
+    state_modifiers = {
+        workforce_scaled = { state_veil_integrity_contribution = 10 }
+    }
+    building_modifiers = {
+        workforce_scaled = {
+            goods_input_ectoplasm_add = 5
+            goods_input_engines_add = 4
+            goods_output_electricity_add = 3
+            goods_output_global_electricity_add = 22
+        }
+        level_scaled = {
+            building_employment_laborers_add = 500
+            building_employment_machinists_add = 400
+            building_employment_engineers_add = 100
+        }
+    }
+}

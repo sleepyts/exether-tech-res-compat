@@ -1,0 +1,82 @@
+﻿# Called only by the two grid transitions, in country scope.
+exether_enact_grid = {
+    every_scope_state = {
+        limit = { has_building = building_power_plant }
+        if = {
+            limit = {
+                any_scope_building = {
+                    is_building_type = building_power_plant
+                    OR = { has_active_production_method = pm_hydroelectric_plant has_active_production_method = pm_exether_anima_plant_national }
+                }
+            }
+            set_variable = { name = exether_grid_previous_fuel value = 1 }
+        }
+        else_if = {
+            limit = {
+                any_scope_building = {
+                    is_building_type = building_power_plant
+                    OR = { has_active_production_method = pm_early_power_plant has_active_production_method = pm_early_power_plant_2 }
+                }
+            }
+            set_variable = { name = exether_grid_previous_fuel value = 2 }
+        }
+        else_if = {
+            limit = {
+                any_scope_building = {
+                    is_building_type = building_power_plant
+                    OR = { has_active_production_method = pm_coal-fired_plant has_active_production_method = pm_coal-fired_plant_2 }
+                }
+            }
+            set_variable = { name = exether_grid_previous_fuel value = 3 }
+        }
+        else_if = {
+            limit = {
+                any_scope_building = {
+                    is_building_type = building_power_plant
+                    OR = { has_active_production_method = pm_oil-fired_plant has_active_production_method = pm_oil-fired_plant_2 }
+                }
+            }
+            set_variable = { name = exether_grid_previous_fuel value = 4 }
+        }
+        else_if = {
+            limit = {
+                any_scope_building = {
+                    is_building_type = building_power_plant
+                    OR = { has_active_production_method = pm_gas-fired_plant has_active_production_method = pm_gas-fired_plant_2 }
+                }
+            }
+            set_variable = { name = exether_grid_previous_fuel value = 5 }
+        }
+        else_if = {
+            limit = {
+                any_scope_building = {
+                    is_building_type = building_power_plant
+                    OR = { has_active_production_method = pm_nuclear-fission_plant has_active_production_method = pm_nuclear-fission_plant_2 }
+                }
+            }
+            set_variable = { name = exether_grid_previous_fuel value = 6 }
+        }
+    }
+    activate_law = law_type:$GRID_LAW$
+    every_scope_state = {
+        limit = { has_variable = exether_grid_previous_fuel }
+        exether_restore_grid_recipe = { FUEL = 1 METHOD = $ANIMA$ }
+        exether_restore_grid_recipe = { FUEL = 2 METHOD = $EARLY$ }
+        exether_restore_grid_recipe = { FUEL = 3 METHOD = $COAL$ }
+        exether_restore_grid_recipe = { FUEL = 4 METHOD = $OIL$ }
+        exether_restore_grid_recipe = { FUEL = 5 METHOD = $GAS$ }
+        exether_restore_grid_recipe = { FUEL = 6 METHOD = $NUCLEAR$ }
+        remove_variable = exether_grid_previous_fuel
+    }
+}
+
+# State scope. Leave the game's legal fallback in place if another law blocks the fuel.
+exether_restore_grid_recipe = {
+    if = {
+        limit = {
+            var:exether_grid_previous_fuel = $FUEL$
+            can_activate_production_method = { building_type = building_power_plant production_method = $METHOD$ }
+        }
+        activate_production_method = { building_type = building_power_plant production_method = $METHOD$ }
+    }
+}
