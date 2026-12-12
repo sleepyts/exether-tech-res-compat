@@ -2,17 +2,19 @@
 
 [简体中文](#玩法改动) · [English guide](README.en.md) · [下载 / Releases](https://github.com/sleepyts/exether-tech-res-compat/releases/latest) · [更新记录 / Changelog](CHANGELOG.md) · [反馈 / Issues](https://github.com/sleepyts/exether-tech-res-compat/issues)
 
-《维多利亚 3》1.15.x 的非官方联动补丁。把 Tech & Res 的资源和工业接入 Exether 的奇幻地图，保留魔法产业和当地历法。已在游戏 1.15.2 的本地文件上验证构建。
+《维多利亚 3》1.15.x 的非官方联动补丁。把 Tech & Res 的资源和工业接入 Exether 的奇幻地图，保留魔法产业和当地历法。已在游戏 1.15.3 的本地文件上验证构建。
 
-An unofficial Victoria 3 **1.15.x** patch that brings Tech & Res deposits and industry to Exether while preserving its magical industries and calendar. The build has been verified with game files from **1.15.2**.
+An unofficial Victoria 3 **1.15.x** patch that brings Tech & Res deposits and industry to Exether while preserving its magical industries and calendar. The build has been verified with game files from **1.15.3**.
 
 **安装 / Installation**  
 下载版本页的源码 ZIP，解压并安装下方列出的 Steam 订阅和 Python 3.9+。Windows 双击 `Build-Windows.cmd`，再将生成的 `dist/Exether_TechRes_115` 复制到游戏的用户模组目录。  
 Download and extract the release source ZIP, install Python 3.9+ and the required Steam subscriptions, then run `Build-Windows.cmd` on Windows or `python3 build.py` on macOS/Linux. Copy the generated `dist/Exether_TechRes_115` folder into your Victoria 3 user mod directory. See the [English guide](README.en.md) for dependencies and load order.
 
-1.1.6 的天然气井四档在产气的同时分别产出 5、10、30、70 神血。工坊版和本地版均已适配工业原料、供暖、节油科技和相关军需。已有存档重启游戏后载入即可。
+**1.1.8** 为 38 类建筑补回 52 处生产方式栏目，包括神血矿藏的碳捕集和数据优化。飞机厂与空艇厂改为独立生产线。建议备份存档，重启游戏后读档检查飞机厂的选项。已核对文件，尚未进游戏实测。
 
 ## 玩法改动
+
+- 天然气井四档在产气的同时分别产出 5、10、30、70 神血。工坊版和本地版均已适配工业原料、供暖、节油科技和相关军需。
 
 - 九家通用公司将昔穹与 Tech & Res 的电力、重工业、采矿等产业连在一起。已整合地区的任一主营建筑达到 5 级即可满足该公司的产业条件。
 - 炼油、燃油发电、制药等生产方式消耗神血，神血矿藏的高级钻井也产出神血。轻燃油、重燃油和润滑油保留各自的用途。

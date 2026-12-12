@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.8
+
+合并 38 类建筑的生产方式栏，补回 52 处栏目关联，并整理 45 组生产方式。神血矿藏保留原有开采和运输，补回碳捕集、数据优化、水平穿孔和水力压裂。沿用原有科技要求。构建时避免重复添加铜矿副产物和数据优化。
+
+矿场的副产物、钢厂的直接还原铁、化工厂的合成染料和合成丝等栏目也已恢复。飞机厂改用独立生产方式组，空艇厂保留原有配方。
+
+已用 1.15.3 文件构建并对照存档检查，尚未进游戏实测。建议备份存档，重启后载入并检查飞机厂的新栏目，默认关闭。
+
+Merged production lists for 38 building types, restoring 52 group links and reconciling 45 method groups. Godsblood rigs retain extraction and transport and regain carbon capture, data optimization, horizontal drilling and hydraulic fracturing with their existing technology gates. The builder also avoids duplicate byproduct and data groups on copper mines.
+
+Restored mine byproducts, direct reduced iron at steel mills, and synthetic dyes and silk at chemical plants. Aircraft factories now have a separate production group. Airship yards retain their original recipes.
+
+Built against 1.15.3 and checked against a save file. In-game testing is pending. Back up your save, restart and reload, then check the new aircraft factory group. Its first option is off.
+
 ## 1.1.7
 
 常规发电厂在接入国家电网和升级现代电网时，会沿用各地区原来的发电方式，只要新法律允许对应配方。例如，燃煤电厂会切到并网燃煤。魂能工厂也有两档并网配方，每级分别产出 12 魂能和 13 国家电力，或 3 魂能和 22 国家电力。

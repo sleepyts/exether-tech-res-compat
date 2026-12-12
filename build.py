@@ -5,6 +5,7 @@ import shutil
 from tempfile import TemporaryDirectory
 from steam_paths import steam_libraries
 from resource_goods import ECONOMIC_FILES, convert_crude
+from production_links import declarations, production_links
 
 parser = argparse.ArgumentParser(description="Build the Exether + Tech & Res compatibility mod from local Steam subscriptions.")
 parser.add_argument("--steamapps", type=Path, help="Steam library's steamapps directory (auto-detected by default)")
@@ -112,10 +113,12 @@ def defs(folder,prefix):
     keys=set()
     for root in (game,roe,tr):
         for f in (root/'common'/folder).glob('*.txt'):
-            keys.update(re.findall(r'(?m)^(?:\w+:)?('+prefix+r'\w+)\s*=\s*\{',read(f)))
+            keys.update(re.findall(r'(?m)^(?:\w+:)?('+prefix+r'[\w.-]+)\s*=\s*\{',read(f)))
     return keys
 buildings=defs('buildings','building_')
 pmgs=defs('production_method_groups','pmg_')
+for path, text in production_links(roe, tr, pmgs, defs('production_methods','')):
+    put(path, text)
 injections=collections.defaultdict(set)
 for filename in ('ztr_roe_new_resources_buildings','ztr_03_roe_mines_data','ztr_01_roe_industry_add_data_auto'):
     for b in blocks(read(old/f'common/buildings/{filename}.txt')):
@@ -130,6 +133,10 @@ for b in blocks(read(tr/'common/buildings/ztr_vanilla_modified_buildings.txt')):
             if ro[1].split(':')[-1]==target:
                 extra=set(re.findall(r'pmg_\w+',ro[2]))-set(re.findall(r'pmg_\w+',b[2]))
                 injections[target].update(g for g in extra if g in pmgs and any(k in g for k in ('magic','artifi','potion','thaum','golem')))
+# The legacy bridge also supplies two groups now attached directly by T&R to copper mines.
+for mode, target, body in declarations(tr, 'buildings'):
+    if mode == 'INJECT' and target in injections:
+        injections[target].difference_update(re.findall(r'\bpmg_\w+', body))
 put('common/buildings/zzzz_exether_industry.txt',''.join('INJECT:'+k+' = {\n    production_method_groups = {\n'+''.join('        '+g+'\n' for g in sorted(gs))+'    }\n}\n' for k,gs in sorted(injections.items()) if gs))
 print('Land states',len(states),'resources',dict(counts),'industry links',sum(map(len,injections.values())))
 translations=w/'2880069248/localization/replace/simp_chinese/Tech & Res'

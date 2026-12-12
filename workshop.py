@@ -185,6 +185,9 @@ def package(built, output, libraries):
             raise ValueError("Review building injections before packaging")
         write(root, path, links)
         write_economic_overrides(root, libraries)
+        for folder in ("buildings", "production_method_groups"):
+            path = Path("common") / folder / "zzzzzzz_exether_production_links.txt"
+            write(root, path, (built / path).read_text(encoding="utf-8-sig"))
         write(root, "common/history/global/ztr_global.txt",
               "GLOBAL = {\n    create_tech_and_res_resource_deposits = yes\n    every_country = {\n"
               "        ztr_development_initialize = yes\n        trigger_event = ztr_economic_update.1\n    }\n}\n")

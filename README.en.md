@@ -2,7 +2,9 @@
 
 [中文](README.md) · [Download](https://github.com/sleepyts/exether-tech-res-compat/releases/latest) · [Changelog](CHANGELOG.md) · [Report an issue](https://github.com/sleepyts/exether-tech-res-compat/issues)
 
-Unofficial compatibility patch for Victoria 3 **1.15.x**, built against **1.15.2**. It places Tech & Res deposits on the Exether map, integrates industrial and magical production methods, adapts dates to the 1178–1378 calendar, and fixes UI and technology references. The default patch raises the workforce group setting to 999 and lets a country end its vampire fast after completing the Masquerade.
+Unofficial compatibility patch for Victoria 3 **1.15.x**, built against **1.15.3**. It places Tech & Res deposits on the Exether map, integrates industrial and magical production methods, adapts dates to the 1178–1378 calendar, and fixes UI and technology references. The default patch raises the workforce group setting to 999 and lets a country end its vampire fast after completing the Masquerade.
+
+**1.1.8** restores 52 production group links across 38 building types, including carbon capture and data optimization at godsblood rigs. Aircraft factories and airship yards now have separate production lines. Back up your save, restart and reload, then check the aircraft factory settings. File checks passed. In-game testing is pending.
 
 Nine generic companies connect Exether industries with Tech & Res power, manufacturing, mining and other sectors. One level 5 core building in an incorporated state satisfies a company's industry requirement. Refineries, oil-fired power plants and other industrial users consume godsblood, and advanced drilling at godsblood deposits produces it. Gas wells yield 5/10/30/70 godsblood alongside their normal gas output. Heating, fuel efficiency technologies and military costs also use godsblood. Refined fuels and lubricants retain their uses.
 
